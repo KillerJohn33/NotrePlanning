@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28T14:30:40.664Z",
+ "updated_at": "2026-11-30T17:26:05.544Z",
  "events": [
   {
    "id": "barca-401882846",
@@ -124,7 +124,7 @@
   {
    "id": "barca-401882794",
    "kind": "barca",
-   "title": "Deportivo – FC Barcelone",
+   "title": "Deportivo – FC Barcelone (1-5)",
    "start_at": "2026-11-29T15:15:00.000Z",
    "end_at": "2026-11-29T17:15:00.000Z",
    "all_day": false,
@@ -195,9 +195,9 @@
    "id": "barca-401882762",
    "kind": "barca",
    "title": "FC Barcelone – Real Sociedad",
-   "start_at": "2026-12-20T20:00:00.000Z",
-   "end_at": "2026-12-20T22:00:00.000Z",
-   "all_day": true,
+   "start_at": "2026-12-19T20:00:00.000Z",
+   "end_at": "2026-12-19T22:00:00.000Z",
+   "all_day": false,
    "location": "Spotify Camp Nou",
    "detail": "LaLiga"
   },
