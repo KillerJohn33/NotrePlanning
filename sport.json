@@ -1,16 +1,6 @@
 {
- "updated_at": "2026-11-30T17:26:05.544Z",
+ "updated_at": "2026-12-02T00:21:21.083Z",
  "events": [
-  {
-   "id": "barca-401882846",
-   "kind": "barca",
-   "title": "Real Betis – FC Barcelone (2-5)",
-   "start_at": "2026-10-17T16:30:00.000Z",
-   "end_at": "2026-10-17T18:30:00.000Z",
-   "all_day": false,
-   "location": "Estadio La Cartuja",
-   "detail": "LaLiga"
-  },
   {
    "id": "barca-401915399",
    "kind": "barca",
