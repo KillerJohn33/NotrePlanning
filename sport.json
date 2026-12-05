@@ -1,16 +1,6 @@
 {
- "updated_at": "2026-12-03T05:35:49.953Z",
+ "updated_at": "2026-12-05T14:42:18.055Z",
  "events": [
-  {
-   "id": "barca-401915399",
-   "kind": "barca",
-   "title": "Paris Saint-Germain – FC Barcelone (4-2)",
-   "start_at": "2026-10-20T19:00:00.000Z",
-   "end_at": "2026-10-20T21:00:00.000Z",
-   "all_day": false,
-   "location": "Parc des Princes",
-   "detail": "Ligue des champions"
-  },
   {
    "id": "barca-401882832",
    "kind": "barca",
@@ -182,6 +172,16 @@
    "detail": "LaLiga"
   },
   {
+   "id": "barca-401938080",
+   "kind": "barca",
+   "title": "Real Zaragoza – FC Barcelone",
+   "start_at": "2026-12-15T20:00:00.000Z",
+   "end_at": "2026-12-15T22:00:00.000Z",
+   "all_day": false,
+   "location": "Ibercaja Estadio",
+   "detail": "Coupe du Roi"
+  },
+  {
    "id": "barca-401882762",
    "kind": "barca",
    "title": "FC Barcelone – Real Sociedad",
@@ -195,9 +195,9 @@
    "id": "barca-401882754",
    "kind": "barca",
    "title": "Espanyol – FC Barcelone",
-   "start_at": "2027-01-03T20:00:00.000Z",
-   "end_at": "2027-01-03T22:00:00.000Z",
-   "all_day": true,
+   "start_at": "2027-01-02T20:00:00.000Z",
+   "end_at": "2027-01-02T22:00:00.000Z",
+   "all_day": false,
    "location": "RCDE Stadium",
    "detail": "LaLiga"
   },
