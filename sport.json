@@ -1,26 +1,6 @@
 {
- "updated_at": "2026-12-09T19:26:17.322Z",
+ "updated_at": "2026-12-10T21:20:54.598Z",
  "events": [
-  {
-   "id": "barca-401882832",
-   "kind": "barca",
-   "title": "FC Barcelone – Real Madrid (1-2)",
-   "start_at": "2026-10-25T20:00:00.000Z",
-   "end_at": "2026-10-25T22:00:00.000Z",
-   "all_day": false,
-   "location": "Spotify Camp Nou",
-   "detail": "LaLiga"
-  },
-  {
-   "id": "f1-2026-18",
-   "kind": "f1",
-   "title": "F1 · United States Grand Prix",
-   "start_at": "2026-10-25T20:00:00.000Z",
-   "end_at": "2026-10-25T22:00:00.000Z",
-   "all_day": false,
-   "location": "Circuit of the Americas, Austin, USA",
-   "detail": "Manche 18 · United States Grand Prix\nQualifications : samedi 23:00"
-  },
   {
    "id": "barca-401882822",
    "kind": "barca",
