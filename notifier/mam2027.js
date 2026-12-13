@@ -43,15 +43,25 @@ const at = (key, hm) => { const [y, m, d] = key.split('-').map(Number); const [h
 const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
-// Type de Rebecca correspondant à un code de la MAM.
-function typeFor(code, types) {
-  const by = re => types.find(t => re.test(norm(t.name)));
-  const exact = by(new RegExp(`^${code.toLowerCase()}\\b|\\b${code.toLowerCase()}$`))
-    || (code === 'B1' && by(/beb\w*\s*1/)) || (code === 'B2' && by(/beb\w*\s*2/));
-  if (exact) return exact;
-  if (code === 'O') return by(/^ouv/);
-  if (code === 'F') return by(/^ferm/);
-  return by(/^mil/) || by(/^jour|^journee|^inter/);
+// Types 2027 : ceux de Rebecca pour l'ouverture et la fermeture (même identifiant, donc même
+// couleur), BB1 / BB2 créés s'ils n'existent pas ; horaires exacts de la feuille pour tous.
+// Couleurs proposées aux nouveaux types (rouge en dernier : il évoque les fériés).
+const SHIFT_COLORS = ['#10b981', '#ec4899', '#84cc16', '#0ea5e9', '#f59e0b', '#8b5cf6', '#64748b', '#ef4444'];
+function plan2027(types, avoid = []) {
+  const out = types.map(t => ({ ...t }));
+  const by = re => out.find(t => re.test(norm(t.name)));
+  const pickColor = () => SHIFT_COLORS.find(c => !out.some(t => t.color === c) && !avoid.includes(c)) || '#64748b';
+  const map = {};
+  for (const [code, re, id, name] of [
+    ['O', /^ouv/, 'ouv', 'Ouverture'], ['F', /^ferm/, 'fer', 'Fermeture'],
+    ['B1', /^(bb|beb\w*)\s*1$/, 'bb1', 'BB1'], ['B2', /^(bb|beb\w*)\s*2$/, 'bb2', 'BB2'],
+  ]) {
+    let t = by(re);
+    if (!t) { t = { id, name, color: pickColor(), start: '', end: '' }; out.push(t); }
+    [t.start, t.end] = SHEET[code];
+    map[code] = t;
+  }
+  return { types: out, map };
 }
 
 async function main() {
@@ -91,13 +101,11 @@ async function main() {
   console.log(`Jours travaillés retenus : ${[...workDays].sort().map(g => DOW[g]).join(' ')}`);
   const off = evs.filter(e => e.all_day && /^(cong|vacances)/.test(norm(e.title)));
 
-  // Correspondance des codes de la MAM.
-  const map = {};
-  for (const code of Object.keys(SHEET)) {
-    map[code] = typeFor(code, types);
-    console.log(`Code ${code} (${SHEET[code].join('–')}) → ${map[code] ? `${map[code].name} (${map[code].start}–${map[code].end})` : 'AUCUN TYPE'}`);
-  }
-  if (Object.values(map).some(t => !t)) throw new Error('un code de la MAM n’a pas de type correspondant');
+  // Types 2027 et correspondance des codes de la MAM.
+  const { types: newTypes, map } = plan2027(types, users.map(u => (u.color || '').toLowerCase()));
+  console.log('Types d’horaires après mise à jour :');
+  for (const t of newTypes) console.log(`  - ${t.name} : ${t.start} → ${t.end} (id ${t.id})${types.some(o => o.id === t.id) ? '' : ' — nouveau'}`);
+  for (const code of Object.keys(SHEET)) console.log(`Code ${code} → ${map[code].name} (${map[code].start}–${map[code].end})`);
 
   // Journées à créer.
   const days = [];
@@ -119,6 +127,9 @@ async function main() {
   console.log(`Journées à poser : ${days.length} (${Object.entries(per).map(([c, n]) => `${c}×${n}`).join(', ')}) ; ignorées : ${skipHol} férié(s), ${skipOff} jour(s) de congé, ${skipHas} jour(s) déjà placé(s).`);
   if (MODE !== 'remplir') { console.log('Mode analyse : rien n’a été écrit.'); return; }
 
+  // Mise à jour des types (sans toucher aux journées déjà posées, qui gardent leurs horaires).
+  await db.collection('users').doc(me.id).update({ shift_types: newTypes });
+  console.log('Types d’horaires enregistrés.');
   let batch = db.batch(), n = 0;
   for (const { key, type } of days) {
     const start = at(key, type.start);
