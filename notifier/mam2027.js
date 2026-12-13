@@ -81,6 +81,14 @@ async function main() {
     const t = types.find(x => x.id === id);
     console.log(`  - ${t ? t.name : `type supprimé ${id}`} : ${u.n} jour(s) du ${u.first} au ${u.last} ; horaires ${[...u.hours].map(([h, n]) => `${h}×${n}`).join(', ')} ; jours ${[...u.dows].map(([w, n]) => `${w}×${n}`).join(' ')}`);
   }
+  // Jours de la semaine habituellement travaillés (au moins 3 fois) : Rebecca ne travaille pas
+  // le mercredi, par exemple ; à défaut d'habitudes, du lundi au vendredi.
+  const dowCount = new Map();
+  for (const e of evs) if (e.import_key?.startsWith('shift:')) { const g = new Date(e.start_at).getDay(); dowCount.set(g, (dowCount.get(g) || 0) + 1); }
+  const workDays = new Set([...dowCount].filter(([, n]) => n >= 3).map(([g]) => g));
+  if (!workDays.size) [1, 2, 3, 4, 5].forEach(g => workDays.add(g));
+  const DOW = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  console.log(`Jours travaillés retenus : ${[...workDays].sort().map(g => DOW[g]).join(' ')}`);
   const off = evs.filter(e => e.all_day && /^(cong|vacances)/.test(norm(e.title)));
 
   // Correspondance des codes de la MAM.
@@ -98,6 +106,7 @@ async function main() {
     for (let i = 0; i < 5; i++) {
       const d = at(monday, '12:00'); d.setDate(d.getDate() + i);
       const key = dayKey(d);
+      if (!workDays.has(d.getDay())) continue;
       if (HOLIDAYS.has(key)) { skipHol++; continue; }
       const from = at(key, '00:00'), to = at(key, '23:59');
       const overlaps = e => new Date(e.start_at) < to && new Date(e.end_at) > from && (!e.recurrence || e.recurrence === 'none');
