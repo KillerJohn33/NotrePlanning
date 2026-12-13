@@ -1,0 +1,32 @@
+# Remplissage ponctuel du planning Happy MAM 2027 de Rebecca (voir notifier/mam2027.js).
+name: Planning MAM 2027
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "analyse (n'écrit rien) ou remplir"
+        default: analyse
+        type: choice
+        options: [analyse, remplir]
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer les dépendances
+        working-directory: notifier
+        run: npm install --no-audit --no-fund --omit=dev
+      - name: Planning MAM 2027 (${{ inputs.mode }})
+        working-directory: notifier
+        run: node mam2027.js
+        env:
+          MODE: ${{ inputs.mode }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
