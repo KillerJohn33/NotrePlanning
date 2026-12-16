@@ -1,16 +1,6 @@
 {
- "updated_at": "2026-12-12T21:01:55.939Z",
+ "updated_at": "2026-12-16T01:32:51.793Z",
  "events": [
-  {
-   "id": "barca-401882822",
-   "kind": "barca",
-   "title": "FC Barcelone – Alavés (6-1)",
-   "start_at": "2026-10-31T20:00:00.000Z",
-   "end_at": "2026-10-31T22:00:00.000Z",
-   "all_day": false,
-   "location": "Spotify Camp Nou",
-   "detail": "LaLiga"
-  },
   {
    "id": "f1-2026-19",
    "kind": "f1",
@@ -154,7 +144,7 @@
   {
    "id": "barca-401938080",
    "kind": "barca",
-   "title": "Real Zaragoza – FC Barcelone",
+   "title": "Real Zaragoza – FC Barcelone (0-3)",
    "start_at": "2026-12-15T20:00:00.000Z",
    "end_at": "2026-12-15T22:00:00.000Z",
    "all_day": false,
