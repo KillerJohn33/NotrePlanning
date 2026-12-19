@@ -1,16 +1,6 @@
 {
- "updated_at": "2026-12-17T11:54:38.593Z",
+ "updated_at": "2026-12-19T10:59:29.502Z",
  "events": [
-  {
-   "id": "barca-401915387",
-   "kind": "barca",
-   "title": "FC Barcelone – Aston Villa (3-0)",
-   "start_at": "2026-11-03T20:00:00.000Z",
-   "end_at": "2026-11-03T22:00:00.000Z",
-   "all_day": false,
-   "location": "Spotify Camp Nou",
-   "detail": "Ligue des champions"
-  },
   {
    "id": "f1-2026-20",
    "kind": "f1",
@@ -160,6 +150,16 @@
    "all_day": false,
    "location": "RCDE Stadium",
    "detail": "LaLiga"
+  },
+  {
+   "id": "barca-401945504",
+   "kind": "barca",
+   "title": "Sporting Gijón – FC Barcelone",
+   "start_at": "2027-01-06T20:00:00.000Z",
+   "end_at": "2027-01-06T22:00:00.000Z",
+   "all_day": true,
+   "location": "Estadio El Molinón-Enrique Castro \"Quini\"",
+   "detail": "Coupe du Roi"
   },
   {
    "id": "barca-401882740",
